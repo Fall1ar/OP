@@ -10,54 +10,55 @@
   "steps": [
     {
       "type": "straight",
-      "distance_mm": 500,
-      "speed_mm_s": 800
+      "distance_mm": 200,
+      "speed_mm_s": 800,
+      "through": true
+    },
+    {
+      "type": "arc",
+      "radius_mm": 100,
+      "angle_deg": 55,
+      "speed_mm_s": 800,
+      "through": true
     },
     {
       "type": "straight",
-      "distance_mm": -200,
-      "speed_mm_s": 800
+      "distance_mm": 500,
+      "speed_mm_s": 800,
+      "through": true
     },
     {
       "type": "turn",
-      "angle_deg": 90,
-      "rate_deg_s": 360,
-      "through": true
-    },
-    {
-      "type": "arc",
-      "radius_mm": -200,
-      "angle_deg": 90,
-      "speed_mm_s": 800,
-      "through": true
+      "angle_deg": -55,
+      "rate_deg_s": 180
     },
     {
       "type": "straight",
-      "distance_mm": 300,
-      "speed_mm_s": 800
+      "distance_mm": 490,
+      "speed_mm_s": 300
     },
     {
-      "type": "arc",
-      "radius_mm": 200,
-      "angle_deg": -20,
-      "speed_mm_s": 800
+      "type": "attachment",
+      "port": "F",
+      "angle_deg": 180,
+      "speed_deg_s": 800
     },
     {
-      "type": "straight",
-      "distance_mm": 120,
-      "speed_mm_s": 800
-    },
-    {
-      "type": "arc",
-      "radius_mm": -500,
-      "angle_deg": -20,
-      "speed_mm_s": 800,
-      "through": true
+      "type": "attachment",
+      "port": "F",
+      "angle_deg": -80,
+      "speed_deg_s": 800
     },
     {
       "type": "straight",
-      "distance_mm": -600,
+      "distance_mm": -70,
       "speed_mm_s": 800
+    },
+    {
+      "type": "attachment",
+      "port": "E",
+      "angle_deg": -290,
+      "speed_deg_s": 300
     }
   ]
 }

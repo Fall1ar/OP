@@ -41,35 +41,61 @@
     {
       "type": "attachment",
       "port": "E",
-      "angle_deg": 260,
+      "angle_deg": 360,
       "speed_deg_s": 800
     },
     {
       "type": "straight",
-      "distance_mm": -410,
+      "distance_mm": -380,
       "speed_mm_s": 800,
       "through": true
     },
     {
       "type": "arc",
-      "radius_mm": -130,
-      "angle_deg": -75,
+      "radius_mm": -200,
+      "angle_deg": -70,
       "speed_mm_s": 800
     },
     {
       "type": "straight",
-      "distance_mm": 100,
+      "distance_mm": 150,
       "speed_mm_s": 800
     },
     {
       "type": "attachment",
       "port": "F",
-      "angle_deg": 170,
+      "angle_deg": 150,
       "speed_deg_s": 800
     },
     {
+      "type": "parallel",
+      "branches": [
+        {
+          "resource": "drive",
+          "steps": [
+            {
+              "type": "straight",
+              "distance_mm": -100,
+              "speed_mm_s": 300
+            }
+          ]
+        },
+        {
+          "resource": "F",
+          "steps": [
+            {
+              "type": "attachment",
+              "port": "F",
+              "angle_deg": 100,
+              "speed_deg_s": 800
+            }
+          ]
+        }
+      ]
+    },
+    {
       "type": "straight",
-      "distance_mm": -490,
+      "distance_mm": -340,
       "speed_mm_s": 800,
       "through": true
     },
@@ -77,35 +103,41 @@
       "type": "wheel_turn",
       "angle_deg": 45,
       "locked": "LEFT",
-      "rate_deg_s": 120,
-      "through": true
-    },
-    {
-      "type": "arc",
-      "radius_mm": -200,
-      "angle_deg": 5,
-      "speed_mm_s": 300,
-      "through": true
+      "rate_deg_s": 120
     },
     {
       "type": "straight",
-      "distance_mm": 450,
-      "speed_mm_s": 800,
+      "distance_mm": 730,
+      "speed_mm_s": 800
+    },
+    {
+      "type": "wheel_turn",
+      "angle_deg": -45,
+      "locked": "LEFT",
+      "rate_deg_s": 360
+    },
+    {
+      "type": "wheel_turn",
+      "angle_deg": 45,
+      "locked": "LEFT",
+      "rate_deg_s": 360
+    },
+    {
+      "type": "wheel_turn",
+      "angle_deg": -55,
+      "locked": "LEFT",
+      "rate_deg_s": 360,
       "through": true
     },
     {
-      "type": "straight",
-      "distance_mm": 390,
-      "speed_mm_s": 350
-    },
-    {
-      "type": "turn",
-      "angle_deg": -80,
+      "type": "wheel_turn",
+      "angle_deg": 55,
+      "locked": "LEFT",
       "rate_deg_s": 360
     },
     {
       "type": "straight",
-      "distance_mm": 10,
+      "distance_mm": -770,
       "speed_mm_s": 800
     }
   ]
