@@ -223,6 +223,23 @@ class BuildArchiveTests(unittest.TestCase):
         self.assertIn("att_wait(att_right)", source)
         compile(source, "mission_control.py", "exec")
 
+        mission_battery = {
+            "version": 1,
+            "name": "Battery Condition",
+            "color": "WHITE",
+            "steps": [
+                {
+                    "type": "if",
+                    "condition": {"sensor": "battery_percent", "operator": "<", "value": 20},
+                    "then": [{"type": "beep", "frequency_hz": 880, "duration_ms": 100}],
+                }
+            ],
+        }
+        source_bat = _render_mission("mission_battery", validate_mission(mission_battery)).decode("utf-8")
+        self.assertIn("if battery_percent() < 20:", source_bat)
+        self.assertIn("from core import battery_percent, beep", source_bat)
+        compile(source_bat, "mission_battery.py", "exec")
+
     def test_archive_compiles_and_registers_every_json_mission(self):
         archive_path = build_archive()
         with zipfile.ZipFile(str(archive_path)) as archive:

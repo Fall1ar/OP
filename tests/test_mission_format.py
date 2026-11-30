@@ -119,6 +119,21 @@ class MissionFormatTests(unittest.TestCase):
         self.write_mission(self.mission)
         self.assertEqual(len(load_mission(self.path)["steps"]), 3)
 
+    def test_accepts_battery_percent_condition(self):
+        self.mission["steps"] = [
+            {
+                "type": "if",
+                "condition": {
+                    "sensor": "battery_percent",
+                    "operator": "<",
+                    "value": 20,
+                },
+                "then": [{"type": "beep", "frequency_hz": 880, "duration_ms": 100}],
+            }
+        ]
+        self.write_mission(self.mission)
+        self.assertEqual(load_mission(self.path)["steps"][0]["condition"]["sensor"], "battery_percent")
+
     def test_rejects_parallel_lanes_that_conflict_for_drive_resource(self):
         self.mission["steps"] = [
             {

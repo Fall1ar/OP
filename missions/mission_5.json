@@ -10,13 +10,23 @@
   "steps": [
     {
       "type": "straight",
-      "distance_mm": 520,
-      "speed_mm_s": 800,
-      "through": true
+      "distance_mm": 550,
+      "speed_mm_s": 400
     },
     {
       "type": "straight",
-      "distance_mm": -100,
+      "distance_mm": -90,
+      "speed_mm_s": 800
+    },
+    {
+      "type": "attachment",
+      "port": "E",
+      "angle_deg": 210,
+      "speed_deg_s": 800
+    },
+    {
+      "type": "straight",
+      "distance_mm": -80,
       "speed_mm_s": 800
     }
   ]

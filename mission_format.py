@@ -97,6 +97,7 @@ def _validate_condition(condition, location):
     _check_keys(condition, required, allowed, location)
     if condition["sensor"] not in (
         "heading_deg",
+        "battery_percent",
         "battery_mv",
         "attachment_angle_deg",
     ):

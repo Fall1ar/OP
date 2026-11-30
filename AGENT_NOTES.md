@@ -69,7 +69,7 @@ Rules that bite:
   `turn_to`, `wheel_turn(angle, locked="right"|"left")`, `arc`, `wall_square`,
   `att_run`, `att_run_until_stalled`, `att_wait`, `set_att_accel`, `set_speed`,
   `set_heading`, `rush`, `stop_drive`, `stop_all`, `release_drive`,
-  `reset_start`, `battery_check`, `log`.
+  `reset_start`, `battery_check`, `battery_percent`, `log`.
 
 ## Editor internals
 

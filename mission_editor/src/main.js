@@ -253,6 +253,7 @@ Blockly.Blocks.op_sensor_compare = {
     this.appendDummyInput()
       .appendField(new Blockly.FieldDropdown([
         ["курс, °", "heading_deg"],
+        ["заряд, %", "battery_percent"],
         ["заряд, мВ", "battery_mv"],
         ["угол мотора E, °", "attachment_E"],
         ["угол мотора F, °", "attachment_F"],

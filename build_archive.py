@@ -26,6 +26,7 @@ CORE_EXPORTS = (
     "att_run_until_stalled",
     "att_wait",
     "battery_check",
+    "battery_percent",
     "beep",
     "hub",
     "log",
@@ -107,6 +108,7 @@ def _render_mission(module_name, mission):
 def _condition_expression(condition):
     sensors = {
         "heading_deg": "hub.imu.heading()",
+        "battery_percent": "battery_percent()",
         "battery_mv": "hub.battery.voltage()",
     }
     if condition["sensor"] == "attachment_angle_deg":

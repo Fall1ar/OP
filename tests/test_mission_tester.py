@@ -41,8 +41,17 @@ class MissionTesterTests(unittest.TestCase):
         self.assertEqual(names, ["mission_1.json", "mission_2.json"])
 
     def test_existing_mission_has_expected_final_pose(self):
-        path = Path(__file__).resolve().parents[1] / "missions" / "mission_1.json"
-        mission = load_mission(path)
+        mission = {
+            "version": 1,
+            "name": "First",
+            "color": "BLACK",
+            "start_pose": {"x_mm": 260, "y_mm": 115, "heading_deg": 0},
+            "steps": [
+                {"type": "straight", "distance_mm": 100},
+                {"type": "turn", "angle_deg": 180},
+                {"type": "straight", "distance_mm": 70},
+            ],
+        }
         pose = mission.get("start_pose", {})
 
         x, y, heading = expected_pose(mission)
@@ -85,8 +94,45 @@ class MissionTesterTests(unittest.TestCase):
         self.assertAlmostEqual(heading, 90.0, places=6)
 
     def test_mission_3_curves_back_to_zero_heading_while_moving(self):
-        path = Path(__file__).resolve().parents[1] / "missions" / "mission_3.json"
-        mission = load_mission(path)
+        mission = {
+            "version": 1,
+            "name": "Third",
+            "color": "CYAN",
+            "start_pose": {"x_mm": 100, "y_mm": 100, "heading_deg": 0},
+            "steps": [
+                {"type": "straight", "distance_mm": 550},
+                {"type": "straight", "distance_mm": -200},
+                {"type": "turn", "angle_deg": 60},
+                {
+                    "type": "parallel",
+                    "branches": [
+                        {
+                            "resource": "drive",
+                            "steps": [
+                                {
+                                    "type": "arc",
+                                    "radius_mm": -350,
+                                    "angle_deg": 60,
+                                    "speed_mm_s": 800,
+                                }
+                            ],
+                        },
+                        {
+                            "resource": "F",
+                            "steps": [
+                                {
+                                    "type": "attachment",
+                                    "port": "F",
+                                    "angle_deg": 100,
+                                    "speed_deg_s": 800,
+                                }
+                            ],
+                        },
+                    ],
+                },
+                {"type": "straight", "distance_mm": 230},
+            ],
+        }
         steps = mission["steps"]
 
         self.assertEqual(steps[0]["distance_mm"], 550)

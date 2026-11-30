@@ -24,11 +24,6 @@
       "speed_mm_s": 800
     },
     {
-      "type": "beep",
-      "frequency_hz": 880,
-      "duration_ms": 100
-    },
-    {
       "type": "attachment",
       "port": "E",
       "angle_deg": -180,

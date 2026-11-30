@@ -202,6 +202,8 @@ ATT_STALL_TIMEOUT_MS = 3000
 # --- Батарея и гироскоп ---
 BATTERY_WARN_MV = 7800
 BATTERY_LOW_MV = 7400
+BATTERY_MIN_MV = 7200             # 0%
+BATTERY_MAX_MV = 8400             # 100%
 BATTERY_BEEP_PERIOD_MS = 25000
 IMU_READY_TIMEOUT_MS = 4000
 GYRO_HEADING_CORRECTION = 361.35  # сколько градусов хаб насчитывает за полный оборот (инструмент «G»; в хабе
@@ -369,6 +371,7 @@ def calibration_report():
     (или из миссии-теста); в обычных миссиях не используется и время не тратит.
     """
     log("== КАЛИБРОВКА ==")
+    log("батарея", "{}%".format(battery_percent()))
     log("колесо", WHEEL_DIAMETER, "мм · колея", AXLE_TRACK, "мм")
     log("гироскоп", GYRO_HEADING_CORRECTION, "°/оборот · проверка", GYRO_CAL_TURNS, "оборота")
     log("мотор", int(_MOTOR_MAX), "°/с →", int(MAX_DRIVE_SPEED), "мм/с · поворот", int(MAX_TURN_RATE), "°/с")
@@ -1087,17 +1090,32 @@ def reset_start():
     set_att_accel(ATT_DEFAULT_ACCEL)
 
 
+def battery_percent(mv=None):
+    """Заряд батареи в процентах от 0 до 100."""
+    if mv is None:
+        mv = hub.battery.voltage()
+    pct = int(round((mv - BATTERY_MIN_MV) * 100 / (BATTERY_MAX_MV - BATTERY_MIN_MV)))
+    if pct < 0:
+        return 0
+    if pct > 100:
+        return 100
+    return pct
+
+
 def battery_check():
     """Перед стартом предупредить о низком заряде (миссию не блокирует)."""
     mv = hub.battery.voltage()
+    pct = battery_percent(mv)
     if mv < BATTERY_LOW_MV:
-        log("Батарея {:.2f} V — низкий заряд, скорость и точность могут упасть!".format(mv / 1000))
+        log("Батарея {}% — низкий заряд, скорость и точность могут упасть!".format(pct))
         beep(880, 80)
         wait(70)
         beep(880, 80)
     elif mv < BATTERY_WARN_MV:
-        log("Батарея {:.2f} V — скоро зарядить".format(mv / 1000))
-    return mv
+        log("Батарея {}% — скоро зарядить".format(pct))
+    else:
+        log("Батарея {}%".format(pct))
+    return pct
 
 
 def battery_tick(timer):
