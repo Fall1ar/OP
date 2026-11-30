@@ -60,7 +60,7 @@
     {
       "type": "attachment",
       "port": "F",
-      "angle_deg": 150,
+      "angle_deg": 250,
       "speed_deg_s": 800
     },
     {
