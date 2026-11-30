@@ -12,9 +12,10 @@
       "type": "battery_check"
     },
     {
-      "type": "straight",
-      "distance_mm": 620,
-      "speed_mm_s": 300
+      "type": "wall_square",
+      "heading_deg": 45,
+      "duty": 45,
+      "duration_ms": 3000
     },
     {
       "type": "beep",

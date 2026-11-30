@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "name": "Новая миссия",
+  "color": "WHITE",
+  "start_pose": {
+    "x_mm": 300,
+    "y_mm": 60,
+    "heading_deg": 0
+  },
+  "steps": [
+    {
+      "type": "straight",
+      "distance_mm": 800,
+      "speed_mm_s": 800
+    },
+    {
+      "type": "attachment",
+      "port": "F",
+      "angle_deg": 100,
+      "speed_deg_s": 800
+    },
+    {
+      "type": "attachment",
+      "port": "F",
+      "angle_deg": -110,
+      "speed_deg_s": 800
+    },
+    {
+      "type": "straight",
+      "distance_mm": -100,
+      "speed_mm_s": 800
+    },
+    {
+      "type": "attachment",
+      "port": "F",
+      "angle_deg": 20,
+      "speed_deg_s": 800
+    },
+    {
+      "type": "straight",
+      "distance_mm": 100,
+      "speed_mm_s": 800
+    },
+    {
+      "type": "attachment",
+      "port": "F",
+      "angle_deg": 130,
+      "speed_deg_s": 800
+    }
+  ]
+}

@@ -107,7 +107,7 @@
     },
     {
       "type": "straight",
-      "distance_mm": 730,
+      "distance_mm": 740,
       "speed_mm_s": 800
     },
     {
@@ -126,8 +126,7 @@
       "type": "wheel_turn",
       "angle_deg": -55,
       "locked": "LEFT",
-      "rate_deg_s": 360,
-      "through": true
+      "rate_deg_s": 360
     },
     {
       "type": "wheel_turn",

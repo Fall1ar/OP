@@ -8,17 +8,16 @@
     "heading_deg": 0
   },
   "steps": [
-    {"type": "straight", "distance_mm": 810, "speed_mm_s": 800},
     {
       "type": "attachment",
       "port": "F",
-      "angle_deg": 80,
+      "angle_deg": 100,
       "speed_deg_s": 800
     },
     {
       "type": "attachment",
       "port": "F",
-      "angle_deg": -90,
+      "angle_deg": -110,
       "speed_deg_s": 800
     },
     {
@@ -29,18 +28,18 @@
     {
       "type": "attachment",
       "port": "F",
-      "angle_deg": 40,
+      "angle_deg": 20,
       "speed_deg_s": 800
     },
     {
       "type": "straight",
-      "distance_mm": 90,
+      "distance_mm": 100,
       "speed_mm_s": 800
     },
     {
       "type": "attachment",
       "port": "F",
-      "angle_deg": 100,
+      "angle_deg": 130,
       "speed_deg_s": 800
     }
   ]
