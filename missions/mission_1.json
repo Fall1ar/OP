@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "name": "Маршрут OP",
-  "color": "MAGENTA",
+  "name": "First",
+  "color": "BLACK",
   "start_pose": {
-    "x_mm": 280,
-    "y_mm": 570,
+    "x_mm": 260,
+    "y_mm": 115,
     "heading_deg": 0
   },
   "steps": [
@@ -12,15 +12,136 @@
       "type": "battery_check"
     },
     {
-      "type": "wall_square",
-      "heading_deg": 45,
-      "duty": 45,
-      "duration_ms": 3000
+      "type": "straight",
+      "distance_mm": 820,
+      "speed_mm_s": 800,
+      "through": true
+    },
+    {
+      "type": "arc",
+      "radius_mm": -90,
+      "angle_deg": 25,
+      "speed_mm_s": 800
     },
     {
       "type": "beep",
       "frequency_hz": 880,
       "duration_ms": 100
+    },
+    {
+      "type": "attachment",
+      "port": "E",
+      "angle_deg": -180,
+      "speed_deg_s": 300
+    },
+    {
+      "type": "wait",
+      "duration_ms": 200
+    },
+    {
+      "type": "attachment",
+      "port": "E",
+      "angle_deg": 360,
+      "speed_deg_s": 800
+    },
+    {
+      "type": "straight",
+      "distance_mm": -380,
+      "speed_mm_s": 800,
+      "through": true
+    },
+    {
+      "type": "arc",
+      "radius_mm": -200,
+      "angle_deg": -70,
+      "speed_mm_s": 800
+    },
+    {
+      "type": "straight",
+      "distance_mm": 150,
+      "speed_mm_s": 800
+    },
+    {
+      "type": "attachment",
+      "port": "F",
+      "angle_deg": 150,
+      "speed_deg_s": 800
+    },
+    {
+      "type": "parallel",
+      "branches": [
+        {
+          "resource": "drive",
+          "steps": [
+            {
+              "type": "straight",
+              "distance_mm": -100,
+              "speed_mm_s": 300
+            }
+          ]
+        },
+        {
+          "resource": "F",
+          "steps": [
+            {
+              "type": "attachment",
+              "port": "F",
+              "angle_deg": 100,
+              "speed_deg_s": 800
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "straight",
+      "distance_mm": -340,
+      "speed_mm_s": 800,
+      "through": true
+    },
+    {
+      "type": "wheel_turn",
+      "angle_deg": 45,
+      "locked": "LEFT",
+      "rate_deg_s": 120
+    },
+    {
+      "type": "straight",
+      "distance_mm": 740,
+      "speed_mm_s": 800
+    },
+    {
+      "type": "wheel_turn",
+      "angle_deg": -45,
+      "locked": "LEFT",
+      "rate_deg_s": 360
+    },
+    {
+      "type": "wheel_turn",
+      "angle_deg": 45,
+      "locked": "LEFT",
+      "rate_deg_s": 360
+    },
+    {
+      "type": "wheel_turn",
+      "angle_deg": -55,
+      "locked": "LEFT",
+      "rate_deg_s": 360
+    },
+    {
+      "type": "wheel_turn",
+      "angle_deg": 55,
+      "locked": "LEFT",
+      "rate_deg_s": 360
+    },
+    {
+      "type": "rush",
+      "enabled": true
+    },
+    {
+      "type": "straight",
+      "distance_mm": -770,
+      "speed_mm_s": 800
     }
   ]
 }
