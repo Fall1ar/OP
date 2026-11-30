@@ -103,8 +103,11 @@
     {
       "type": "turn",
       "angle_deg": 25,
-      "rate_deg_s": 360,
-      "through": true
+      "rate_deg_s": 360
+    },
+    {
+      "type": "rush",
+      "enabled": true
     },
     {
       "type": "straight",
