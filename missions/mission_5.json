@@ -3,15 +3,21 @@
   "name": "5",
   "color": "GREEN",
   "start_pose": {
-    "x_mm": 1000,
-    "y_mm": 570,
-    "heading_deg": 0
+    "x_mm": 1940,
+    "y_mm": 120,
+    "heading_deg": -90
   },
   "steps": [
     {
       "type": "straight",
-      "distance_mm": 200,
-      "speed_mm_s": 300
+      "distance_mm": 520,
+      "speed_mm_s": 800,
+      "through": true
+    },
+    {
+      "type": "straight",
+      "distance_mm": -100,
+      "speed_mm_s": 800
     }
   ]
 }
