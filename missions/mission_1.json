@@ -82,7 +82,7 @@
               "type": "attachment",
               "port": "F",
               "angle_deg": 100,
-              "speed_deg_s": 800
+              "speed_deg_s": 600
             }
           ]
         }
@@ -98,40 +98,42 @@
       "type": "wheel_turn",
       "angle_deg": 45,
       "locked": "LEFT",
-      "rate_deg_s": 120
+      "rate_deg_s": 120,
+      "through": true
     },
     {
       "type": "straight",
       "distance_mm": 740,
-      "speed_mm_s": 800
+      "speed_mm_s": 800,
+      "through": true
     },
     {
       "type": "wheel_turn",
       "angle_deg": -45,
       "locked": "LEFT",
-      "rate_deg_s": 360
+      "rate_deg_s": 360,
+      "through": true
     },
     {
       "type": "wheel_turn",
       "angle_deg": 45,
       "locked": "LEFT",
-      "rate_deg_s": 360
+      "rate_deg_s": 360,
+      "through": true
     },
     {
       "type": "wheel_turn",
       "angle_deg": -55,
       "locked": "LEFT",
-      "rate_deg_s": 360
+      "rate_deg_s": 360,
+      "through": true
     },
     {
       "type": "wheel_turn",
       "angle_deg": 55,
       "locked": "LEFT",
-      "rate_deg_s": 360
-    },
-    {
-      "type": "rush",
-      "enabled": true
+      "rate_deg_s": 360,
+      "through": true
     },
     {
       "type": "straight",

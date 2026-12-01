@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "name": "End",
+  "color": "RED",
+  "start_pose": {
+    "x_mm": 1940,
+    "y_mm": 90,
+    "heading_deg": -90
+  },
+  "steps": [
+    {
+      "type": "battery_check"
+    },
+    {
+      "type": "arc",
+      "radius_mm": 800,
+      "angle_deg": 55,
+      "speed_mm_s": 500,
+      "through": true
+    },
+    {
+      "type": "arc",
+      "radius_mm": 700,
+      "angle_deg": 15,
+      "speed_mm_s": 100,
+      "through": true
+    },
+    {
+      "type": "turn",
+      "angle_deg": -70,
+      "rate_deg_s": 360
+    },
+    {
+      "type": "parallel",
+      "branches": [
+        {
+          "resource": "drive",
+          "steps": [
+            {
+              "type": "straight",
+              "distance_mm": 50,
+              "speed_mm_s": 300
+            }
+          ]
+        },
+        {
+          "resource": "F",
+          "steps": [
+            {
+              "type": "attachment",
+              "port": "F",
+              "angle_deg": -360,
+              "speed_deg_s": 800
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "attachment",
+      "port": "F",
+      "angle_deg": -100,
+      "speed_deg_s": 800
+    },
+    {
+      "type": "straight",
+      "distance_mm": 100,
+      "speed_mm_s": 800
+    },
+    {
+      "type": "attachment",
+      "port": "E",
+      "angle_deg": 360,
+      "speed_deg_s": 800
+    },
+    {
+      "type": "attachment",
+      "port": "E",
+      "angle_deg": -200,
+      "speed_deg_s": 800
+    },
+    {
+      "type": "attachment",
+      "port": "E",
+      "angle_deg": 300,
+      "speed_deg_s": 800
+    },
+    {
+      "type": "parallel",
+      "branches": [
+        {
+          "resource": "drive",
+          "steps": [
+            {
+              "type": "straight",
+              "distance_mm": -50,
+              "speed_mm_s": 300
+            }
+          ]
+        },
+        {
+          "resource": "F",
+          "steps": [
+            {
+              "type": "attachment",
+              "port": "F",
+              "angle_deg": 360,
+              "speed_deg_s": 800
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
