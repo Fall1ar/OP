@@ -74,42 +74,15 @@
       "speed_deg_s": 800
     },
     {
-      "type": "attachment",
-      "port": "E",
-      "angle_deg": -200,
-      "speed_deg_s": 800
+      "type": "straight",
+      "distance_mm": -50,
+      "speed_mm_s": 800,
+      "through": true
     },
     {
-      "type": "attachment",
-      "port": "E",
-      "angle_deg": 300,
-      "speed_deg_s": 800
-    },
-    {
-      "type": "parallel",
-      "branches": [
-        {
-          "resource": "drive",
-          "steps": [
-            {
-              "type": "straight",
-              "distance_mm": -50,
-              "speed_mm_s": 300
-            }
-          ]
-        },
-        {
-          "resource": "F",
-          "steps": [
-            {
-              "type": "attachment",
-              "port": "F",
-              "angle_deg": 360,
-              "speed_deg_s": 800
-            }
-          ]
-        }
-      ]
+      "type": "straight",
+      "distance_mm": 60,
+      "speed_mm_s": 800
     }
   ]
 }

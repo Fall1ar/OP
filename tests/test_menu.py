@@ -209,6 +209,41 @@ class MenuTests(unittest.TestCase):
                 self.assertEqual(launches, ["М1"])
                 self.assertEqual(hub.display.numbers, [1, 1])
 
+    def test_interactive_test_returns_to_the_same_test_selection(self):
+        def battery_test():
+            return menu.RETURN_TO_TEST_MENU
+
+        hub = _SectionHub(
+            [
+                {_Button.CENTER},
+                set(),
+                {_Button.LEFT, _Button.RIGHT},
+                set(),
+            ]
+        )
+        item = ("Проверка батареи", battery_test, _Color.CYAN)
+
+        with patch("builtins.print"):
+            menu._run_section(
+                hub,
+                "Тесты",
+                [item],
+                _Button,
+                _Color,
+                lambda _ms: None,
+                lambda: None,
+                lambda: None,
+                _Motor(),
+                _Motor(),
+                lambda: None,
+                lambda _value: None,
+                RuntimeError,
+                False,
+            )
+
+        self.assertEqual(hub.display.numbers, [1, 1])
+        self.assertEqual(hub.display.chars, [])
+
     def test_mission_error_is_caught_when_debug_raise_is_off(self):
         calls = []
 

@@ -14,19 +14,26 @@ class MissionCatalogTests(unittest.TestCase):
         module.NAME = "system_check"
         module.COLOR = "CYAN"
         module.run = lambda: None
+        battery_module = ModuleType("battery_test")
+        battery_module.NAME = "Проверка батареи"
+        battery_module.COLOR = "GREEN"
+        battery_module.run = lambda: None
 
         catalog_path = Path(__file__).resolve().parents[1] / "mission_catalog.py"
         spec = importlib.util.spec_from_file_location(
             "mission_catalog_under_test", str(catalog_path)
         )
         catalog = importlib.util.module_from_spec(spec)
-        with patch.dict(sys.modules, {"system_check": module}):
+        with patch.dict(
+            sys.modules,
+            {"system_check": module, "battery_test": battery_module},
+        ):
             spec.loader.exec_module(catalog)
 
         self.assertEqual(catalog.MISSION_MODULES, ())
         self.assertEqual(
             [entry[0] for entry in catalog.TEST_MODULES],
-            ["system_check"],
+            ["system_check", "battery_test"],
         )
 
     def test_json_missions_are_added_to_the_archive_catalog(self):

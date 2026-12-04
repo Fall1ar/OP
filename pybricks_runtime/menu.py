@@ -9,6 +9,9 @@ SystemExit от кнопки-стопа) останавливает моторы
 import sys
 
 
+RETURN_TO_TEST_MENU = "return_to_test_menu"
+
+
 def next_mission_index(current, direction, mission_count):
     if type(mission_count) is not int or mission_count <= 0:
         raise ValueError("Для меню нужна хотя бы одна миссия.")
@@ -85,7 +88,8 @@ def _execute_mission(mission, reset_start, battery_check, MoveError, DEBUG_RAISE
     try:
         reset_start()
         battery_check()
-        mission()
+        if mission() == RETURN_TO_TEST_MENU:
+            return RETURN_TO_TEST_MENU
         return "ok"
     except SystemExit:
         return "stopped"
@@ -183,6 +187,8 @@ def _run_section(
                     # «Назад» в entries не участвует: len(items) — только пункты.
                     selected = next_mission_index(selected, 1, len(items))
                     print("OP | Следующая миссия: {}".format(entries[selected][0]))
+                elif result == RETURN_TO_TEST_MENU:
+                    print("OP | Возврат в список: {}".format(title))
                 else:
                     hub.display.char("!")
                     hub.light.on(Color.RED if result == "failed" else Color.ORANGE)

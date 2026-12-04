@@ -246,6 +246,10 @@ class BuildArchiveTests(unittest.TestCase):
             names = set(archive.namelist())
             catalog = archive.read("mission_catalog.py").decode("utf-8")
             compile(catalog, "mission_catalog.py", "exec")
+            self.assertIn("from battery_test import", catalog)
+            self.assertIn("_battery_test_run", catalog)
+            battery_test = archive.read("battery_test.py").decode("utf-8")
+            compile(battery_test, "battery_test.py", "exec")
 
             mission_files = sorted(MISSIONS_DIR.glob("mission_*.json"))
             expected_missions = {path.stem + ".py" for path in mission_files}

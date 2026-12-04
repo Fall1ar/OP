@@ -52,6 +52,7 @@ ARCHIVE_FILES = (
     ("pybricks_runtime/mission_recording.py", "mission_recording.py"),
     ("mission_catalog.py", "mission_catalog.py"),
     ("system_check.py", "system_check.py"),
+    ("battery_test.py", "battery_test.py"),
 )
 
 

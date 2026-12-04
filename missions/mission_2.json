@@ -9,9 +9,6 @@
   },
   "steps": [
     {
-      "type": "battery_check"
-    },
-    {
       "type": "parallel",
       "branches": [
         {
@@ -49,8 +46,8 @@
             {
               "type": "attachment",
               "port": "F",
-              "angle_deg": 120,
-              "speed_deg_s": 300
+              "angle_deg": 90,
+              "speed_deg_s": 800
             }
           ]
         }
@@ -64,7 +61,7 @@
     },
     {
       "type": "straight",
-      "distance_mm": 250,
+      "distance_mm": 200,
       "speed_mm_s": 100
     },
     {
@@ -98,17 +95,34 @@
     },
     {
       "type": "turn",
-      "angle_deg": 25,
+      "angle_deg": 35,
       "rate_deg_s": 360
     },
     {
-      "type": "rush",
-      "enabled": true
-    },
-    {
-      "type": "straight",
-      "distance_mm": -690,
-      "speed_mm_s": 800
+      "type": "parallel",
+      "branches": [
+        {
+          "resource": "drive",
+          "steps": [
+            {
+              "type": "straight",
+              "distance_mm": -690,
+              "speed_mm_s": 800
+            }
+          ]
+        },
+        {
+          "resource": "F",
+          "steps": [
+            {
+              "type": "attachment",
+              "port": "F",
+              "angle_deg": 200,
+              "speed_deg_s": 800
+            }
+          ]
+        }
+      ]
     }
   ]
 }

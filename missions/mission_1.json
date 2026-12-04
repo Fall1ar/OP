@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "name": "First",
+  "name": "1",
   "color": "BLACK",
   "start_pose": {
     "x_mm": 260,
@@ -8,9 +8,6 @@
     "heading_deg": 0
   },
   "steps": [
-    {
-      "type": "battery_check"
-    },
     {
       "type": "straight",
       "distance_mm": 820,
@@ -60,7 +57,7 @@
       "type": "attachment",
       "port": "F",
       "angle_deg": 150,
-      "speed_deg_s": 800
+      "speed_deg_s": 500
     },
     {
       "type": "parallel",
@@ -81,8 +78,8 @@
             {
               "type": "attachment",
               "port": "F",
-              "angle_deg": 100,
-              "speed_deg_s": 600
+              "angle_deg": 120,
+              "speed_deg_s": 800
             }
           ]
         }
@@ -90,7 +87,7 @@
     },
     {
       "type": "straight",
-      "distance_mm": -340,
+      "distance_mm": -330,
       "speed_mm_s": 800,
       "through": true
     },
@@ -103,7 +100,7 @@
     },
     {
       "type": "straight",
-      "distance_mm": 740,
+      "distance_mm": 710,
       "speed_mm_s": 800,
       "through": true
     },
